@@ -150,7 +150,7 @@ test("datepicker", async ({ page }) => {
 
   let currentMonthAndYear = await page.locator("nb-calendar-view-mode").textContent();
   const expectedMonthAndYear = `${expectedMonthLong} ${expectedYear}`;
-  while(!currentMonthAndYear?.includes(expectedMonthAndYear)){
+  while (!currentMonthAndYear?.includes(expectedMonthAndYear)) {
     await page.locator(".next-month").click();
     currentMonthAndYear = await page.locator("nb-calendar-view-mode").textContent();
   }
@@ -158,3 +158,15 @@ test("datepicker", async ({ page }) => {
   await page.locator(".day-cell:not(.bounding-month)").getByText(expectedDay, { exact: true }).click();
   await expect(calendarInputField).toHaveValue(expectedDate);
 });
+
+test("sliders", async ({ page }) => {
+  //1 setting the attribute values
+  const tempGauge = page.locator('[tabtitle="Temperature"] ngx-temperature-dragger circle');
+  await tempGauge.evaluate((element) => {
+    element.setAttribute("cx", "232.630");
+    element.setAttribute("cy", "232.630");
+  });
+  await tempGauge.click();
+
+  //2 mouse movement
+}); 
